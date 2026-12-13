@@ -1,0 +1,18 @@
+{
+  "name": "report-drafter",
+  "displayName": "Report Drafter (Durex)",
+  "version": "2.0.0",
+  "description": "Unified academic and lab report drafting and LaTeX compilation pipeline for King Abdulaziz University. Combines rubric-driven research, figure extraction, mandatory Humanizer prose editing, KAU/Nuclear Engineering cover-page branding, IEEE superscript hyperlinked citations, and visual PDF verification.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "simp5layer",
+    "url": "https://github.com/simp5layer"
+  },
+  "homepage": "https://github.com/simp5layer/Durex",
+  "repository": "https://github.com/simp5layer/Durex",
+  "suggestedPrompts": [
+    "Draft and compile a lab report for this folder using the rubric and figures",
+    "Create a technical course report on this topic and compile the final KAU PDF",
+    "Update and recompile this LaTeX report after running all prose through humanizer"
+  ]
+}

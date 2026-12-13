@@ -1,0 +1,182 @@
+% =====================================================================
+%  King Abdulaziz University -- Academic & Lab Report Template (Durex v2)
+%  Build: latexmk -pdf -g -interaction=nonstopmode __SLUG__.tex
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = blue!50!black,
+  citecolor  = blue!50!black,
+  urlcolor   = blue!50!black,
+  pdftitle   = {__PDF_TITLE__},
+  pdfauthor  = {__STUDENT__ (__STUDENT_ID__)}
+}
+\urlstyle{same}
+
+% Inline citation numbers: superscript, bracketed, hyperlinked (IEEE house style).
+\makeatletter
+\renewcommand\@cite[2]{\textsuperscript{[#1\if@tempswa , #2\fi]}}
+% On-the-line variant for phrases such as "adapted from [3]".
+\newcommand{\citeinline}[1]{\begingroup\def\@cite##1##2{[##1]}\cite{#1}\endgroup}
+\makeatother
+
+% DOI helper: clickable, line-breakable, set in the body font.
+\newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+% Float placement: let figures share pages cleanly with body text.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+
+% Figure-or-placeholder macro: embeds real image from figures/<name>.{png,jpg,jpeg,pdf}
+% if present, otherwise renders a clean labelled grey placeholder box.
+\newlength{\phwd}
+\newlength{\phht}
+\newcommand{\figorplaceholder}[2]{%
+  \IfFileExists{figures/#1.png}{\includegraphics[width=#2\textwidth]{figures/#1.png}}{%
+  \IfFileExists{figures/#1.jpg}{\includegraphics[width=#2\textwidth]{figures/#1.jpg}}{%
+  \IfFileExists{figures/#1.jpeg}{\includegraphics[width=#2\textwidth]{figures/#1.jpeg}}{%
+  \IfFileExists{figures/#1.pdf}{\includegraphics[width=#2\textwidth]{figures/#1.pdf}}{%
+  \figplaceholderbox{#1}{#2}}}}}%
+}
+\newcommand{\figplaceholderbox}[2]{%
+  \begingroup
+  \setlength{\phwd}{#2\textwidth}%
+  \setlength{\phht}{0.52\phwd}%
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.6pt}%
+  \fcolorbox{gray!60}{gray!12}{%
+    \begin{minipage}[c][\phht][c]{\phwd}
+      \centering
+      \color{gray!35!black}%
+      \small\textsf{[ image not supplied yet ]}\\[6pt]
+      \texttt{figures/#1.png}\\[6pt]
+      \small\textsf{required width: #2\string\textwidth}
+    \end{minipage}}%
+  \endgroup
+}
+
+% Height-based variant for side-by-side panels sharing one visual height.
+\newcommand{\figorplaceholderh}[2]{%
+  \IfFileExists{figures/#1.png}{\includegraphics[height=#2]{figures/#1.png}}{%
+  \IfFileExists{figures/#1.jpg}{\includegraphics[height=#2]{figures/#1.jpg}}{%
+  \IfFileExists{figures/#1.jpeg}{\includegraphics[height=#2]{figures/#1.jpeg}}{%
+  \IfFileExists{figures/#1.pdf}{\includegraphics[height=#2]{figures/#1.pdf}}{%
+  \figplaceholderboxh{#1}{#2}}}}}%
+}
+\newcommand{\figplaceholderboxh}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.6pt}%
+  \setlength{\phwd}{\dimexpr\linewidth-2\fboxrule\relax}%
+  \setlength{\phht}{#2}%
+  \fcolorbox{gray!60}{gray!12}{%
+    \begin{minipage}[c][\phht][c]{\phwd}
+      \centering
+      \color{gray!35!black}%
+      \scriptsize\textsf{[ image not supplied yet ]}\\[4pt]
+      {\ttfamily\nolinkurl{figures/#1.png}}\\[4pt]
+      \textsf{required height: #2}
+    \end{minipage}}%
+  \endgroup
+}
+
+\begin{document}
+
+% ============================== COVER ================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+
+\noindent
+\includegraphics[height=1.55cm]{KAU_cropped.png}%
+\hfill
+\includegraphics[height=1.55cm]{NucyLogo_cropped.png}
+
+\vspace{2.2cm}
+\begin{center}
+  {\large __UNIVERSITY__}\\[0.35em]
+  {\large __FACULTY__}\\[0.35em]
+  {\large __DEPARTMENT__}\\[0.35em]
+  {\large Course: __COURSE__}
+
+  \vspace{2.6cm}
+  {\LARGE\bfseries __TITLE__\par}
+
+  \vspace{2.8cm}
+  {\large Instructor: __INSTRUCTOR__}\\[0.6em]
+  {\large Student: __STUDENT__}\\[0.6em]
+  {\large Student identification number: __STUDENT_ID__}
+
+  \vspace{2.0cm}
+  {\large __DATE__}
+\end{center}
+\end{titlepage}
+
+% ============================ FRONT MATTER ===========================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+
+\begingroup
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -.5ex \@minus -.2ex}{1.0ex}{\normalfont\large\bfseries}}
+\renewcommand\@tocrmarg{2.55em plus 1fil}
+\makeatother
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+% Replace with humanized abstract text.
+
+\tableofcontents
+\clearpage
+
+% Omit \listoffigures or \listoftables if the report contains none.
+\listoffigures
+\addcontentsline{toc}{section}{List of Figures}
+
+\listoftables
+\addcontentsline{toc}{section}{List of Tables}
+\endgroup
+\clearpage
+
+% =============================== BODY ================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Introduction}
+\label{sec:introduction}
+% Replace with concise humanized report sections.
+
+% ============================ REFERENCES =============================
+% Order \bibitem entries strictly by first citation in the body text.
+\clearpage
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+% \bibitem{exampleKey} A. Author, ``Title,'' \emph{Journal}, vol.~1, pp.~1--10, 2026, \doi{10.xxxx/xxxxx}.
+
+\end{thebibliography}
+
+\end{document}
